@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\KepalaKeluarga;
 use App\Http\Resources\KepalaKeluargaResource;
 use App\Http\Requests\StoreKepalaKeluargaRequest;
+use Illuminate\Support\Facades\Auth;
 
 class KepalaKeluargaController extends Controller
 {
@@ -33,8 +34,15 @@ class KepalaKeluargaController extends Controller
         //
         $validated = $request->validated();
 
-        $kepalaKeluarga = KepalaKeluarga::create($validated);
-
+        $kepalaKeluarga = KepalaKeluarga::create([
+            'no_kk' => $validated['no_kk'],
+            'nama_kepala' => $validated['nama_kepala'],
+            'alamat' => $validated['alamat'],
+            'no_hp' => $validated['no_hp'],
+            'user_id' => Auth::user()->id
+        ]);
+        // 01MAMJEKR0B9DWCQ2KMP
+        // 010053
         return response()->json([
             'success' => true,
             'message' => 'Data telah berhasil ditambahkan',

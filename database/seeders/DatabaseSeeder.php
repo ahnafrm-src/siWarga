@@ -28,5 +28,10 @@ class DatabaseSeeder extends Seeder
             'email' => 'adminbesar@gmail.com',
             'password' => Hash::make('adminbesarsaja'),
         ]);
+        User::create([
+            'name' => 'anto',
+            'email' => 'anto@gmail.com',
+            'password' => Hash::make('1111111111111111')
+        ]);
     }
 }
