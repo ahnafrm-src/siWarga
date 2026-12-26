@@ -8,6 +8,7 @@ use App\Models\KepalaKeluarga;
 use App\Http\Resources\KepalaKeluargaResource;
 use App\Http\Requests\StoreKepalaKeluargaRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class KepalaKeluargaController extends Controller
 {
@@ -56,7 +57,11 @@ class KepalaKeluargaController extends Controller
     public function show(string $id)
     {
         //
-        $kepala = KepalaKeluarga::with('anggota')->findOrFail($id);
+        
+        $kepala = KepalaKeluarga::findOrFail($id);
+        Gate::authorize('view', $kepala);
+        $kepala->load('anggota');
+
         return response()->json([
             'success' => true,
             'message' => 'Data ditampilan',

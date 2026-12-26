@@ -21,7 +21,7 @@ class KepalaKeluargaPolicy
      */
     public function view(User $user, KepalaKeluarga $kepalaKeluarga): bool
     {
-        return false;
+        return $user->id == $kepalaKeluarga->user_id;
     }
 
     /**
