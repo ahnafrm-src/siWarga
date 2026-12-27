@@ -19,9 +19,9 @@ class KepalaKeluargaPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, KepalaKeluarga $kepalaKeluarga): bool
+    public function view(User $user, KepalaKeluarga $kepalaKeluarga): Response
     {
-        return $user->id == $kepalaKeluarga->user_id;
+        return $user->id === $kepalaKeluarga->user_id ? Response::allow() : Response::deny('Akses ditolak: data bukan milik keluarga anda');
     }
 
     /**
