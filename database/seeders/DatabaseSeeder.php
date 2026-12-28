@@ -31,10 +31,24 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin'
         ]);
         User::create([
+            'name' => 'toni',
+            'email' => 'toni@gmail.com',
+            'password' => Hash::make('0000000000000000'),
+            'role' => 'kepala'
+        ]);
+
+        $kepala = User::create([
             'name' => 'anto',
             'email' => 'anto@gmail.com',
             'password' => Hash::make('1111111111111111'),
             'role' => 'kepala'
+        ]);
+
+        $kepala->kepalaKeluarga()->create([
+            'no_kk' => '1111111111111111',
+            'nama_kepala' => 'anto gimang',
+            'alamat' => 'kepuh well done',
+            'no_hp' => '098789085189118'
         ]);
     }
 }
