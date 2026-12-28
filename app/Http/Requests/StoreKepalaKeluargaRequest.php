@@ -26,19 +26,23 @@ class StoreKepalaKeluargaRequest extends FormRequest
      */
     public function rules(): array
     {
+
         $rules = [
-            'nama_kepala' => 'required|string',
+            'name' => 'required|string',
+            'email' => 'required|email',
+            // 'password' => 'required|min:8',
+            // 'nama_kepala' => 'required|string',
             'alamat' => 'required',
             'no_hp' => 'min:15|nullable',
         ];
 
         if($this->isMethod('post')){
-            $rules['no_kk'] = 'required|min:16|max:16|unique:kepala_keluarga,no_kk';
+            $rules['password'] = 'required|min:16|max:16|unique:kepala_keluarga,no_kk';
         }else{
             $model = $this->route('kepala_keluarga');
             $id = is_object($model) ? $model->id : $model;
 
-            $rules['no_kk'] = 'required|min:16|max:16|unique:kepala_keluarga,no_kk,' . $id;
+            $rules['password'] = 'required|min:16|max:16|unique:kepala_keluarga,no_kk,' . $id;
         }
 
         return $rules;

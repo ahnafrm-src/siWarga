@@ -7,8 +7,10 @@ use Illuminate\Http\Request;
 use App\Models\KepalaKeluarga;
 use App\Http\Resources\KepalaKeluargaResource;
 use App\Http\Requests\StoreKepalaKeluargaRequest;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Hash;
 
 class KepalaKeluargaController extends Controller
 {
@@ -35,9 +37,15 @@ class KepalaKeluargaController extends Controller
         //
         $validated = $request->validated();
 
-        $kepalaKeluarga = KepalaKeluarga::create([
-            'no_kk' => $validated['no_kk'],
-            'nama_kepala' => $validated['nama_kepala'],
+        $kepala = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password'])
+        ]);
+
+        $kepalaKeluarga = $kepala->kepalakeluarga()->create([
+            'no_kk' => $validated['password'],
+            'nama_kepala' => $validated['name'],
             'alamat' => $validated['alamat'],
             'no_hp' => $validated['no_hp'],
             // 'user_id' => Auth::user()->id
