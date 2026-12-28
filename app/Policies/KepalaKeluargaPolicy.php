@@ -35,9 +35,13 @@ class KepalaKeluargaPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, KepalaKeluarga $kepalaKeluarga): bool
+    public function update(User $user, KepalaKeluarga $kepalaKeluarga): Response
     {
-        return false;
+        if($user->id === $kepalaKeluarga->user_id || $user->role == "rt"){
+            return Response::allow();
+        }
+
+        return  Response::deny('Akses ditolak: data bukan milik keluarga anda');
     }
 
     /**

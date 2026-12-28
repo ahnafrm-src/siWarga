@@ -23,7 +23,22 @@ Route::prefix('v1')->group(function () {
 
         Route::get('dashboard', [DashboardController::class, 'index']);
 
-        Route::apiResource('kepala-keluarga', KepalaKeluargaController::class);
+
+        // Route::apiResource('kepala-keluarga', KepalaKeluargaController::class)->middleware('role:kepala');
+        Route::prefix('kepala-keluarga')->group(function () {
+
+            Route::get('{kepala_keluarga}', [KepalaKeluargaController::class, 'show']);  
+            Route::put('{kepala_keluarga}', [KepalaKeluargaController::class, 'update'])->middleware('role:rt,kepala');
+
+            Route::middleware('role:rt')->group(function () {
+                Route::get('/', [KepalaKeluargaController::class, 'index']);
+                Route::post('/', [KepalaKeluargaController::class, 'store']);
+                Route::delete('{kepala_keluarga}', [KepalaKeluargaController::class, 'destroy']);
+            });
+        });
+
+
+
         Route::apiResource('/kepala-keluarga.anggota', AnggotaKeluargaController::class)
             ->except(['index'])->parameters(['anggota' => 'anggota']);
 

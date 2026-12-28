@@ -22,16 +22,19 @@ class DatabaseSeeder extends Seeder
             'name' => 'ketuaRT',
             'email' => 'erte1026@gmail.com',
             'password' => Hash::make('ketuaRT'),
+            'role' => 'rt'
         ]);
         User::create([
             'name' => 'adminbesar',
             'email' => 'adminbesar@gmail.com',
             'password' => Hash::make('adminbesarsaja'),
+            'role' => 'admin'
         ]);
         User::create([
             'name' => 'anto',
             'email' => 'anto@gmail.com',
-            'password' => Hash::make('1111111111111111')
+            'password' => Hash::make('1111111111111111'),
+            'role' => 'kepala'
         ]);
     }
 }

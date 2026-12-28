@@ -40,7 +40,7 @@ class KepalaKeluargaController extends Controller
             'nama_kepala' => $validated['nama_kepala'],
             'alamat' => $validated['alamat'],
             'no_hp' => $validated['no_hp'],
-            'user_id' => Auth::user()->id
+            // 'user_id' => Auth::user()->id
         ]);
         // 01MAMJEKR0B9DWCQ2KMP
         // 010053
@@ -76,6 +76,7 @@ class KepalaKeluargaController extends Controller
     {
         //
         $kepala = KepalaKeluarga::findOrFail($id);
+        Gate::authorize('update', $kepala);
         $validated = $request->validated();
 
         $kepala->update($validated);
