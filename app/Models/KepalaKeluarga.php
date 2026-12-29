@@ -15,6 +15,7 @@ class KepalaKeluarga extends Model
     }
 
     public function user(){
-        return $this->hasOne(User::class, 'user_id');
+        return $this->belongsTo(user::class, 'user_id');
+        
     }
 }

@@ -11,6 +11,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class KepalaKeluargaController extends Controller
 {
@@ -37,19 +38,25 @@ class KepalaKeluargaController extends Controller
         //
         $validated = $request->validated();
 
-        $kepala = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'password' => Hash::make($validated['password'])
-        ]);
+        $kepalaKeluarga = DB::transaction(function () use ($validated) {
+            $kepala = User::create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'password' => Hash::make($validated['password'])
+            ]);
 
-        $kepalaKeluarga = $kepala->kepalakeluarga()->create([
-            'no_kk' => $validated['password'],
-            'nama_kepala' => $validated['name'],
-            'alamat' => $validated['alamat'],
-            'no_hp' => $validated['no_hp'],
-            // 'user_id' => Auth::user()->id
-        ]);
+            $kepalaKeluarga = $kepala->kepalakeluarga()->create([
+                'no_kk' => $validated['password'],
+                'nama_kepala' => $validated['name'],
+                'alamat' => $validated['alamat'],
+                'no_hp' => $validated['no_hp'],
+                // 'user_id' => Auth::user()->id
+            ]);
+
+            return $kepalaKeluarga;
+        });
+
+
         // 01MAMJEKR0B9DWCQ2KMP
         // 010053
         return response()->json([
@@ -65,7 +72,7 @@ class KepalaKeluargaController extends Controller
     public function show(string $id)
     {
         //
-        
+
         $kepala = KepalaKeluarga::findOrFail($id);
         Gate::authorize('view', $kepala);
         $kepala->load('anggota');

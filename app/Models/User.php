@@ -49,6 +49,6 @@ class User extends Authenticatable
     }
 
     public function kepalaKeluarga(){
-        return $this->belongsTo(KepalaKeluarga::class, 'user_id');
+        return $this->hasOne(kepalaKeluarga::class, 'user_id');
     }
 }

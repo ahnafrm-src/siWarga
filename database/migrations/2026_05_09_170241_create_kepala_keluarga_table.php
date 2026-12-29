@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('kepala_keluarga', function (Blueprint $table) {
             $table->id();
             $table->char('no_kk', 16)->nullable()->unique();
-            $table->foreignId('user_id')->nullable()->constrained('users')->unique()->constrained('users')->nullOnDelete();;
+            $table->foreignId('user_id')->nullable()->constrained('users')->unique()->nullOnDelete();;
             $table->string('nama_kepala');
             $table->text('alamat');
             $table->string('no_hp', 15)->nullable();

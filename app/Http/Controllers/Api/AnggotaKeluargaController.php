@@ -9,6 +9,7 @@ use App\Models\KepalaKeluarga;
 use App\Http\Resources\KepalaKeluargaResource;
 use App\Http\Resources\AnggotaKeluargaResource;
 use App\Http\Traits\ApiResponse;
+use Illuminate\Support\Facades\Gate;
 
 class AnggotaKeluargaController extends Controller
 {
@@ -28,6 +29,7 @@ class AnggotaKeluargaController extends Controller
     {
         //
         $kepala = KepalaKeluarga::findOrFail($kepala_keluarga);
+        Gate::authorize('create', [AnggotaKeluarga::class, $kepala]);
         $request->validate([
             'nama' => 'required',
             'tanggal_lahir' => 'required',
